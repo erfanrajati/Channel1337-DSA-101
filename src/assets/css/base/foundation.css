@@ -1,0 +1,12 @@
+:root{color-scheme:light;--text:#14202d;--muted:#4e6173;--line:#dbe4e9;--paper:#f7f9fa;--nav:#102338;--blue:#284e79;--mint:#d3eb75;--canvas:#f3f7fa;--current:#ffd888;--current-line:#a86714;--settled:#c0e0c3;--settled-line:#527d60;--rejected-line:#a97477;--en:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--fa:"Book Persian","Noto Sans Arabic","Times New Roman",serif;--mono:"Courier New","Liberation Mono",Courier,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--text);font:400 15px/1.82 var(--fa)}
+[lang|="en"]{font-family:var(--en)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #4779b5;outline-offset:3px}
+.skip,.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{top:12px;right:12px;width:auto;height:auto;clip-path:none;z-index:5;padding:8px 15px;background:#fff}

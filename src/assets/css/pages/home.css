@@ -1,0 +1,25 @@
+.hero{position:relative;overflow:hidden;border-radius:22px;min-height:306px;display:flex;align-items:center;background:linear-gradient(112deg,#18334d,#12263b 65%);color:#fff;padding:30px clamp(22px,4vw,52px)}
+.hero-copy{position:relative;z-index:1;width:min(56%,520px)}
+.hero h1{font-size:clamp(34px,4vw,62px);line-height:1.35}
+.hero p{margin:13px 0 20px;max-width:435px;color:#dbe6ef;font-size:15px;line-height:1.85}
+.hero-art text{font-family:var(--en)}
+.hero-art{position:absolute;left:2%;top:50%;transform:translateY(-50%);width:46%;max-height:300px;pointer-events:none}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700}
+.hero-actions .icon,.top-link .icon,.footer .icon{width:16px;height:16px}
+.hero-actions a:not(.primary){text-decoration:underline;text-underline-offset:4px;color:#e5edf3}
+.primary,.plain,.menu-button{border:1px solid transparent;display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:5px 12px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap}
+.primary{color:#172938;background:var(--mint)}
+.primary:hover{background:#c2db5a}
+.plain,.menu-button{background:#fff;border-color:#cddae3;color:#263f55}
+.menu-button{display:none}
+.plain:hover,.menu-button:hover{background:#edf4f8}
+button:disabled{opacity:.42;cursor:default}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:27px 0 13px}
+.section-title>a{color:var(--blue);font-size:13px;font-weight:700}
+.section-title>a:hover{text-decoration:underline}
+.chapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chapter-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center;line-height:1.55;font-size:13px;font-weight:700}
+.chapter-card:hover{border-color:#7293b1}
+.card-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:8px;color:var(--blue);background:#e9f0f7}
+.chapter-card .card-arrow{width:16px;height:16px;margin-inline-start:auto;color:var(--blue)}
+.footer{padding-block:26px;margin-top:27px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}

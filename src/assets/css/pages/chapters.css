@@ -1,0 +1,29 @@
+.chapter-head{margin-bottom:20px}
+.chapter-label{display:block;color:var(--blue);font-weight:700;font-size:13px;margin-bottom:4px}
+.page-lead,.lead{max-width:74ch;color:var(--muted);margin:8px 0 16px}
+.atlas{margin:16px 0 24px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px}
+.atlas select{max-width:100%}.atlas-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.atlas h2{font-size:19px}
+.atlas-graphic{background:var(--canvas);border-radius:12px;margin-top:12px}
+.atlas-caption{margin-top:7px;color:var(--muted);font-size:13px}
+.article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,34px);margin-top:24px}
+.article h2{margin-bottom:13px}
+.article h3{margin:22px 0 5px;font-size:19px;line-height:1.6;border-top:1px solid #e8edf0;padding-top:13px;scroll-margin-top:12px}
+.article p{margin:0 0 9px;max-width:90ch}.article ul{padding-inline-start:24px}
+.article li{margin-bottom:7px}
+.article code,.article pre{font-family:var(--mono)}
+.article pre{margin:10px 0 15px;padding:14px 15px;background:#edf2f7;border-left:3px solid #284e79;overflow:auto;line-height:1.55;text-align:left;white-space:pre;font-size:14px;border-radius:6px}
+bdi{unicode-bidi:isolate}
+.article bdi{white-space:nowrap;font-family:var(--en)}
+.article bdi code{font-size:.94em}
+.article .formula > .katex{font-size:1.1em}
+.formula-note{margin-inline-start:.1em}
+.formula-qualifier{font-family:var(--en);font-weight:400;padding-inline-start:.35em}
+.article aside{padding:12px 14px;background:#f0f4ed;border-inline-start:3px solid #688337;margin:12px 0}
+.table-wrap{overflow:auto;margin:12px 0 17px}
+.article table{border-collapse:collapse;min-width:100%;font-size:13px}
+.article th,.article td{text-align:start;padding:7px 10px;border-bottom:1px solid var(--line)}
+.article th{background:#152638;color:white}.article tr:nth-child(even){background:#f2f6f9}
+.lesson-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}
+.lesson-actions a{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid #cbd9e5;border-radius:6px;color:var(--blue);font-size:12px;font-weight:700}
+.lesson-actions .icon{width:14px;height:14px}.lesson-actions a:hover{background:#e8f0f6}

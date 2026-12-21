@@ -1,0 +1,37 @@
+<div class="lab-card" id="simulator" lang="en" dir="ltr" hidden>
+    <div class="lab-header">
+        <div id="lab-group-wrap"><label for="lab-group">Topic</label><select id="lab-group"></select></div>
+        <div class="algorithm-field"><label for="lab-algorithm">Algorithm</label><select id="lab-algorithm"></select></div>
+        <bdi dir="ltr" id="complexity" class="complexity"></bdi>
+    </div>
+    <p class="demo-note" id="demo-note" hidden></p>
+    <form class="inputs" id="parameters">
+        <div class="data-field"><label for="values" id="values-label">Input</label><input id="values" dir="ltr" autocomplete="off" spellcheck="false" required aria-describedby="input-help"><small id="input-help"></small></div>
+        <div id="key-wrap" hidden><label for="key">Key</label><input id="key" dir="ltr" type="text" inputmode="numeric" autocomplete="off" value="7"></div>
+        <div id="source-wrap" hidden><label for="source">Source</label><input id="source" dir="ltr" maxlength="1" autocomplete="off" value="A"></div>
+        <div id="target-wrap" hidden><label for="target">Target</label><input id="target" dir="ltr" maxlength="1" autocomplete="off" value="F"></div>
+        <button type="submit" class="plain">Apply Input</button>
+        <button type="button" class="plain" id="new-data"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-shuffle"/></svg>New Example</button>
+    </form>
+    <div id="input-error" class="input-error" role="alert" hidden></div>
+    <div class="stage">
+        <div class="stage-tools">
+            <div class="legend"><span><i class="swatch inspect" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-current"/></svg></i>Current</span><span><i class="swatch settled" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Settled / Selected</span><span id="legend-rejected" hidden><i class="swatch rejected" aria-hidden="true"></i>Rejected</span></div>
+            <span class="step-number" id="step-number"></span>
+        </div>
+        <div id="graphic" class="graphic" dir="ltr"></div>
+        <div class="step-text">
+            <p id="caption" aria-live="polite"></p>
+            <p id="detail" hidden></p>
+            <div id="stats" class="stats" hidden></div>
+        </div>
+    </div>
+    <div class="controls">
+        <button type="button" class="plain" id="restart"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-reset"/></svg><span>Reset</span></button>
+        <button type="button" class="plain" id="prev"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-prev"/></svg><span>Previous</span></button>
+        <button type="button" class="primary" id="play"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span class="play-label">Play</span></button>
+        <button type="button" class="plain" id="next"><span>Next</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
+        <label class="progress-label" for="progress"><span>Timeline</span><input id="progress" type="range" min="0" max="0" value="0"></label>
+        <label class="speed-label"><span>Speed</span><select id="speed"><option value="1250">Slow</option><option value="680" selected>Normal</option><option value="250">Fast</option></select></label>
+    </div>
+</div>

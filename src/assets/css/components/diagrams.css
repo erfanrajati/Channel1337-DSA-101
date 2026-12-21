@@ -1,0 +1,22 @@
+.graphic svg,.atlas-graphic svg{display:block;width:100%;height:auto;max-height:365px;margin:auto;min-height:82px}
+.graphic svg:has(.bar){max-height:212px}
+.graphic svg:has(.edge-label){max-height:275px}
+svg text.value{font-size:16px;fill:#172b3b;font-family:var(--en);font-weight:700}
+svg text.index{font-size:13px;fill:#455a73;font-family:var(--en)}
+.tile{fill:#fff;stroke:#9bb2c5;stroke-width:1.3}
+.tile.active,.bar.active{fill:var(--current);stroke:var(--current-line);stroke-width:2.5}
+.tile.done,.bar.done{fill:var(--settled);stroke:var(--settled-line);stroke-width:2}
+.tile.muted,.bar.muted{fill:#e9f0f7;stroke-dasharray:3 3}
+.bar{fill:#7299c1;stroke:#416c9d;stroke-width:1}
+.edge{fill:none;stroke:#9aafbe;stroke-width:2;stroke-linecap:round}
+.edge.axis{stroke:#c3d2de;stroke-width:1}
+.edge.chosen{stroke:#468752;stroke-width:3.5}
+.edge.rejected{stroke:var(--rejected-line);stroke-dasharray:4 4}
+.edge.edge-active{stroke:var(--current-line);stroke-width:3.5}
+.vertex-label{fill:var(--canvas)}
+.edge-label{fill:#fafcfd;stroke:#d7e2ea;stroke-width:1}
+.tile.group-0:not(.active){fill:#e2edff;stroke:#6690c3}
+.tile.group-1:not(.active){fill:#daf1e3;stroke:#538a71}
+.tile.group-2:not(.active){fill:#f4e3fb;stroke:#9974b0}
+.tile.group-3:not(.active){fill:#fff0d9;stroke:#a78346}
+.tile.group-4:not(.active){fill:#ffe4e4;stroke:#a37474}

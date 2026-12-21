@@ -1,0 +1,27 @@
+const diagrams = {
+    array:{kind:'array',values:[18,7,24,3,11],active:[2]},
+    dynamic:{kind:'array',values:[18,7,24,null,null,null],active:[3]},
+    matrix:{kind:'matrix',values:[[8,3,5,7],[2,9,1,6],[4,2,7,0]],active:[6]},
+    singly:{kind:'list',values:[8,3,5,7],labels:['head','next','next','tail']},
+    doubly:{kind:'list',values:[8,3,5,7],double:true,labels:['head','','','tail']},
+    circular:{kind:'list',values:[8,3,5,7],links:[1,2,3,0],labels:['head','','','tail']},
+    stack:{kind:'stack',values:[7,3,12],active:[2]},
+    queue:{kind:'array',values:[6,8,2,3],active:[0],muted:[3]},
+    ring:{kind:'ring',values:[22,16,null,null,11],head:4,size:3,active:[4]},
+    deque:{kind:'list',values:[6,4,8,3],double:true,active:[0,3],labels:['front','','','back']},
+    chain:{kind:'bins',values:[[0,7,14],[1],[],[3,10],[],[],[6]],active:[0]},
+    probing:{kind:'array',values:[14,21,'†',3,10,null,6],active:[0,1,2]},
+    heap:{kind:'tree',nodes:[{id:0,v:2,x:360,y:31},{id:1,v:5,x:235,y:93,parent:0},{id:2,v:3,x:485,y:93,parent:0},{id:3,v:9,x:172,y:151,parent:1},{id:4,v:7,x:298,y:151,parent:1}],active:[0]},
+    bst:{kind:'tree',nodes:[{id:8,v:8,x:360,y:31},{id:4,v:4,x:235,y:93,parent:8},{id:12,v:12,x:485,y:93,parent:8},{id:6,v:6,x:295,y:151,parent:4},{id:10,v:10,x:425,y:151,parent:12}],active:[8]},
+    binary:{kind:'tree',nodes:[{id:'A',v:'A',x:360,y:31},{id:'B',v:'B',x:235,y:93,parent:'A'},{id:'C',v:'C',x:485,y:93,parent:'A'},{id:'D',v:'D',x:165,y:151,parent:'B'}]},
+    calls:{kind:'stack',values:['length(3)','length(2)','length(1)','length(0)'],active:[3]},
+    graph:{kind:'graph',graph:{vertices:['A','B','C','D','E','F'],edges:[['A','B',1],['A','C',1],['B','D',1],['C','E',1],['D','F',1],['E','F',1]],directed:true}},
+    weighted:{kind:'graph',graph:{vertices:['A','B','C','D','E','F'],edges:[['A','B',4],['A','C',2],['B','D',5],['C','E',1],['D','F',3],['E','F',6],['B','C',1],['D','E',2]],weighted:true}},
+    adjacency:{kind:'matrix',values:[[0,1,1,0],[1,0,0,1],[1,0,0,1],[0,1,1,0]]},
+    adjacencyList:{kind:'bins',values:[['B','C'],['A','D'],['A','D'],['B','C']],labels:['A','B','C','D']},
+    priority:{kind:'bins',values:[['B','D'],['A'],['C']],labels:["1","2","3"],active:[0]},
+    avl:{kind:'tree',nodes:[{id:20,v:20,x:360,y:31},{id:10,v:10,x:225,y:93,parent:20},{id:30,v:30,x:495,y:93,parent:20}],active:[20]},
+    dsu:{kind:'tree',nodes:[{id:'A',v:'A',x:225,y:31},{id:'B',v:'B',x:160,y:94,parent:'A'},{id:'C',v:'C',x:290,y:94,parent:'A'},{id:'D',v:'D',x:490,y:31},{id:'E',v:'E',x:490,y:94,parent:'D'}],active:['A','D']},
+};
+
+export { diagrams };
