@@ -111,8 +111,49 @@ test('Nested loops match rectangular and geometric sums, including non-powers of
     }
 });
 
+test('Random graph density selects an exact, reproducible subset of simple edges', () => {
+    for (const n of [2, 6, 10]) for (const seed of [1337, 1338, 2026]) {
+        const possible = n * (n - 1) / 2;
+        let previous = [];
+        for (const density of [0, 0.1, 0.4, 0.7, 1]) {
+            const graph = makeGraph(n, 'random', {density, seed});
+            assert.equal(graph.edges.length, Math.round(density * possible));
+            assert.deepEqual(graph, makeGraph(n, 'random', {density, seed}));
+            assert.deepEqual(graph.edges.slice(0, previous.length), previous);
+            const pairs = new Set();
+            for (const [u, v] of graph.edges) {
+                assert.ok(graph.vertices.includes(u) && graph.vertices.includes(v));
+                assert.notEqual(u, v);
+                pairs.add([u, v].sort().join('-'));
+            }
+            assert.equal(pairs.size, graph.edges.length);
+            previous = graph.edges;
+        }
+    }
+    assert.notDeepEqual(makeGraph(10, 'random', {seed: 1337}).edges, makeGraph(10, 'random', {seed: 1338}).edges);
+});
+
+test('Generated trees stay connected and acyclic, with a bounded hierarchical layout', () => {
+    for (let n = 2; n <= 10; n++) for (const seed of [1, 1337, 1338, 2026]) {
+        const graph = makeGraph(n, 'tree', {seed});
+        assert.equal(graph.edges.length, n - 1);
+        const reached = new Set([graph.vertices[0]]);
+        for (const [parent, child] of graph.edges) {
+            assert.ok(reached.has(parent));
+            assert.ok(!reached.has(child));
+            reached.add(child);
+            assert.ok(graph.positions[parent][1] < graph.positions[child][1]);
+        }
+        assert.equal(reached.size, n);
+        for (const [x, y] of Object.values(graph.positions)) {
+            assert.ok(x >= 18 && x <= 702);
+            assert.ok(y >= 18 && y <= graph.height - 18);
+        }
+    }
+});
+
 test('A complete BFS counts all vertices and exactly two adjacency entries per edge', () => {
-    for (const n of [2, 6, 10]) for (const shape of ['path', 'star', 'complete', 'disconnected']) {
+    for (const n of [2, 6, 10]) for (const shape of ['path', 'star', 'complete', 'disconnected', 'random', 'tree']) {
         const graph = makeGraph(n, shape), {result, frames} = traceBfs(graph);
         assert.deepEqual(result, {visited: n, scanned: 2 * graph.edges.length, outer: n});
         assert.equal(frames.at(-1).detail, 'Queue: empty');
@@ -144,6 +185,9 @@ test('Every new teaching trace can be rendered by the shared SVG renderer', () =
         ...['sum', 'buffer', 'table'].map(id => traceMemory(id, values)),
         ...['rectangle', 'series'].map(id => traceLoop(id, 6)),
         traceBfs(makeGraph(6, 'disconnected')),
+        traceBfs(makeGraph(6, 'random', {density: 0})),
+        traceBfs(makeGraph(10, 'random', {density: 1})),
+        traceBfs(makeGraph(10, 'tree')),
     ];
     for (const trace of traces) for (const frame of trace.frames) assert.match(renderers[frame.kind](frame), /^<svg\b/);
 });

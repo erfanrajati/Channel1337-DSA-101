@@ -172,8 +172,41 @@ export function traceLoop(id, n) {
     return {frames, result: count};
 }
 
-export function makeGraph(n, shape = 'path') {
+export function makeGraph(n, shape = 'path', {density = 0.4, seed = 1337} = {}) {
     const vertices = Array.from({length: n}, (_, i) => String.fromCharCode(65 + i)), edges = [];
+    const random = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 2 ** 32;
+    };
+    if (shape === 'random') {
+        const candidates = [];
+        for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) candidates.push([vertices[i], vertices[j], 1]);
+        // A fixed shuffled order makes density changes add/remove edges without
+        // rearranging the whole sample; New graph changes the seed explicitly.
+        for (let i = candidates.length - 1; i > 0; i--) {
+            const j = Math.floor(random() * (i + 1));
+            [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+        }
+        edges.push(...candidates.slice(0, Math.round(Math.max(0, Math.min(1, density)) * candidates.length)));
+    } else if (shape === 'tree') {
+        const children = Array.from({length: n}, () => []), positions = {};
+        for (let i = 1; i < n; i++) {
+            const parent = Math.floor(random() * i);
+            edges.push([vertices[parent], vertices[i], 1]);
+            children[parent].push(i);
+        }
+        const leaves = children.filter(list => !list.length).length;
+        let leaf = 0, depth = 0;
+        const place = (i, level) => {
+            const xs = children[i].map(child => place(child, level + 1));
+            const x = xs.length ? (xs[0] + xs.at(-1)) / 2 : 50 + 620 * (leaf++ + 0.5) / leaves;
+            positions[vertices[i]] = [x, 40 + level * 70];
+            depth = Math.max(depth, level);
+            return x;
+        };
+        if (n) place(0, 0);
+        return {vertices, edges, directed: false, positions, height: Math.max(246, 80 + depth * 70)};
+    }
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
         if (shape === 'complete' || (shape === 'star' && i === 0) ||
             (shape === 'path' && j === i + 1) || (shape === 'disconnected' && j === i + 1 && j !== Math.floor(n / 2))) {
@@ -187,10 +220,12 @@ export function traceBfs(graph) {
     const {frames, emit} = traceBuilder(true), adjacency = new Map(graph.vertices.map(v => [v, []]));
     graph.edges.forEach(([u, v], i) => {adjacency.get(u).push({v, i}); adjacency.get(v).push({v: u, i});});
     const seen = new Set(), queue = [], done = [];
+    const possibleEdges = graph.vertices.length * (graph.vertices.length - 1) / 2;
+    const density = possibleEdges ? Math.round(1000 * graph.edges.length / possibleEdges) / 10 : 0;
     let scanned = 0, outer = 0, processed = 0, head = 0;
     const show = (caption, line, state = {}) => emit('graph', caption, line, {graph, done, ...state,
         detail: `Queue: ${queue.slice(head).join(', ') || 'empty'}`,
-        metrics: {'V': graph.vertices.length, 'E': graph.edges.length, 'Outer checks': outer, 'Dequeued': processed, 'Neighbor checks': scanned},
+        metrics: {'V': graph.vertices.length, 'E': graph.edges.length, 'Density (%)': density, 'Outer checks': outer, 'Dequeued': processed, 'Neighbor checks': scanned},
     });
     show('از لیست مجاورت استفاده می‌کنیم؛ هر یال بدون‌جهت در دو لیست دیده می‌شود.', 0);
     for (const start of graph.vertices) {

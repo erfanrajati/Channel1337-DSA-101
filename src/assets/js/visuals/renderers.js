@@ -111,8 +111,8 @@ function treeDiagram(frame) {
 function graphDiagram(frame) {
     const {graph:g} = frame;
     const normal = [[95,123],[250,47],[250,203],[448,47],[448,203],[608,123]];
-    const w=720,h=246, n=g.vertices.length;
-    const coords = new Map(g.vertices.map((v,i)=>[v,n===6?normal[i]:[360+220*Math.cos(Math.PI+2*Math.PI*i/n),123+84*Math.sin(Math.PI+2*Math.PI*i/n)]]));
+    const w=720,h=g.height||246, n=g.vertices.length;
+    const coords = new Map(g.vertices.map((v,i)=>[v,g.positions?.[v]||(n===6?normal[i]:[360+220*Math.cos(Math.PI+2*Math.PI*i/n),123+84*Math.sin(Math.PI+2*Math.PI*i/n)])]));
     const edgeStyle = i => frame.edge === i ? 'edge-active' : frame.chosen?.includes(i) ? 'chosen' : frame.reject?.includes(i) ? 'rejected' : '';
     let shapes = g.edges.map(([a,b,c],i)=>{
         const [x,y]=coords.get(a),[xx,yy]=coords.get(b);

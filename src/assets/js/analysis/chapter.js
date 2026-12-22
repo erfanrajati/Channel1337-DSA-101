@@ -169,16 +169,34 @@ function initializeExample(host, players) {
     const graph = id === 'bfs';
     host.innerHTML = `<div class="analysis-example-head"><h4>${esc(model.title)}</h4><span class="analysis-bound">${analysisMath[id]}</span></div>
         <div class="analysis-inputs"><label> ${graph ? 'Vertices (V)' : 'Input size (N)'} <output data-n-output>6</output><input type="range" data-n min="2" max="${graph ? 10 : 12}" value="6" aria-label="${esc(model.title)} input size"></label>
-        ${graph ? '<label>Graph shape<select data-shape aria-label="Graph shape"><option value="path">Path</option><option value="star">Star</option><option value="complete">Complete graph</option><option value="disconnected">Two components</option></select></label>' : ''}</div>
+        ${graph ? '<label>Graph shape<select data-shape aria-label="Graph shape"><option value="path">Path</option><option value="star">Star</option><option value="complete">Complete graph</option><option value="disconnected">Two components</option><option value="random">Random graph</option><option value="tree">Tree</option></select></label><label>Target density<output data-density-output>40%</output><input type="range" data-density min="0" max="100" value="40" aria-label="Graph density"></label><button type="button" class="plain analysis-new-graph" data-new-graph>New graph</button>' : ''}</div>
         <div data-player></div>`;
     const player = new AnalysisPlayer(find(host, 'player'), model.title); players.push(player);
+    let graphSeed = 1337, randomDensity = 40;
     const run = () => {
         const n = Number(find(host, 'n').value); find(host, 'n-output').textContent = n;
-        const trace = graph ? traceBfs(makeGraph(n, find(host, 'shape').value)) : id === 'sum' ? traceMemory('sum', makeValues(n, 'sorted')) : traceLoop(id, n);
+        let trace;
+        if (graph) {
+            const shape = find(host, 'shape').value;
+            const input = makeGraph(n, shape, {density: randomDensity / 100, seed: graphSeed});
+            const density = find(host, 'density'), adjustable = shape === 'random';
+            const actual = 100 * input.edges.length / (n * (n - 1) / 2);
+            density.disabled = !adjustable;
+            density.value = adjustable ? randomDensity : Math.round(actual);
+            const displayed = adjustable ? randomDensity : Math.round(actual * 10) / 10;
+            find(host, 'density-output').textContent = `${number(displayed)}%`;
+            density.setAttribute('aria-valuetext', `${number(displayed)} percent`);
+            find(host, 'new-graph').disabled = shape !== 'random' && shape !== 'tree';
+            trace = traceBfs(input);
+        } else trace = id === 'sum' ? traceMemory('sum', makeValues(n, 'sorted')) : traceLoop(id, n);
         player.load(trace, model, id === 'sum');
     };
     find(host, 'n').addEventListener('input', run);
-    if (graph) find(host, 'shape').addEventListener('change', run);
+    if (graph) {
+        find(host, 'shape').addEventListener('change', run);
+        find(host, 'density').addEventListener('input', event => {randomDensity = Number(event.target.value); run();});
+        find(host, 'new-graph').addEventListener('click', () => {graphSeed++; run();});
+    }
     run();
 }
 
