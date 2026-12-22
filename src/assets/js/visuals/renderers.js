@@ -1,4 +1,5 @@
 import { esc, dataText, sequence, num, set } from "../core/utils.js";
+import { linkedInsertionDiagram } from './linked-insertion.js';
 
 let diagramId = 0;
 function diagram(width, height, content, title) {
@@ -142,6 +143,6 @@ function binsDiagram(frame) {
     }).join('');
     return diagram(720,Math.max(109,...rows.map(row=>65+row.length*23)),shapes,"Buckets and their contents");
 }
-const renderers = {array:arrayDiagram,list:listDiagram,matrix:matrixDiagram,ring:ringDiagram,stack:stackDiagram,tree:treeDiagram,graph:graphDiagram,bins:binsDiagram};
+const renderers = {array:arrayDiagram,list:listDiagram,matrix:matrixDiagram,ring:ringDiagram,stack:stackDiagram,tree:treeDiagram,graph:graphDiagram,bins:binsDiagram,linkedInsertion:linkedInsertionDiagram};
 
 export { renderers };

@@ -15,6 +15,7 @@ import { diagrams } from "./data/diagrams.js";
 import { costMarkup } from "./data/cost-markup.js";
 import { atlasData, labTopics } from "./data/topics.js";
 import { presets, graphInput } from "./algorithms/graphs.js";
+import { initAnalysisChapter } from "./analysis/chapter.js";
 
 const topicNames = Object.fromEntries($$('.chapter').map(ch=>[Number(ch.dataset.chapter),$('h1',ch).textContent]));
 const simulator=$('#simulator'), selectGroup=$('#lab-group'), selectDemo=$('#lab-algorithm'), parameters=$('#parameters');
@@ -29,9 +30,12 @@ function displayStep() {
     if(!frame)return;
     const renderer=renderers[frame.kind];
     $('#graphic').innerHTML=renderer(frame);
-    $('#caption').textContent=frame.caption;
+    $('#caption').textContent=current.hideExplanation?'':frame.caption;
+    $('#caption').hidden=!!current.hideExplanation;
+    $('#caption').lang=frame.captionLang||'en';
+    $('#caption').dir=frame.captionLang==='fa'?'rtl':'ltr';
     $('#legend-rejected').hidden=!frame.reject?.length;
-    const detail=$('#detail');detail.hidden=!frame.detail;detail.textContent=frame.detail||'';
+    const detail=$('#detail');detail.hidden=current.hideExplanation||!frame.detail;detail.textContent=current.hideExplanation?'':frame.detail||'';
     const stats=$('#stats');
     stats.hidden=!frame.stats;
     stats.innerHTML=Object.entries(frame.stats||{}).map(([label,value])=>'<span class="stat">'+esc(label)+' '+token(num(value))+'</span>').join('');
@@ -125,7 +129,9 @@ function setDemo(d) {
             ? d.id==='rpn'?'Postfix example: 2 3 +':'Use the symbols shown in the example.'
             : 'Separate integers with commas or spaces.';
     }
-    const note=$('#demo-note');note.hidden=!d.note;note.textContent=d.note||'';
+    $('#input-help').hidden=!!d.hideExplanation;
+    const note=$('#demo-note');note.hidden=d.hideExplanation||!d.note;note.textContent=d.note||'';
+    note.lang=d.noteLang||'en';note.dir=d.noteLang==='fa'?'rtl':'ltr';
     $('#complexity').innerHTML=costMarkup[d.cost]||'';
     $('#new-data').hidden=text;
     loadFrames();
@@ -169,19 +175,21 @@ selectGroup.addEventListener('change',()=>configure(selectGroup.value,selectDemo
 selectDemo.addEventListener('change',()=>setDemo(demoMap.get(selectDemo.value)));
 
 for(const chapter of $$('.chapter')){
-    const variants=atlasData[chapter.dataset.chapter];
-    const select=$('.atlas-select',chapter),target=$('.atlas-graphic',chapter),caption=$('.atlas-caption',chapter);
-    select.replaceChildren(...variants.map(([id,title])=>new Option(title,id)));
-    select.hidden=variants.length<2;
-    const name=$('.atlas-name',chapter);
-    name.hidden=!select.hidden;
-    name.textContent=variants[0][1];
-    function update(){
-        const [id,,text]=variants.find(([id])=>id===select.value)||variants[0];
-        const data=diagrams[id];target.innerHTML=renderers[data.kind](data);caption.textContent=text;
+    if ($('.atlas-select',chapter)) {
+        const variants=atlasData[chapter.dataset.chapter];
+        const select=$('.atlas-select',chapter),target=$('.atlas-graphic',chapter),caption=$('.atlas-caption',chapter);
+        select.replaceChildren(...variants.map(([id,title])=>new Option(title,id)));
+        select.hidden=variants.length<2;
+        const name=$('.atlas-name',chapter);
+        name.hidden=!select.hidden;
+        name.textContent=variants[0][1];
+        function update(){
+            const [id,,text]=variants.find(([id])=>id===select.value)||variants[0];
+            const data=diagrams[id];target.innerHTML=renderers[data.kind](data);caption.textContent=text;
+        }
+        select.addEventListener('change',update);
+        update();
     }
-    select.addEventListener('change',update);
-    update();
     for(const links of $$('.lesson-actions',chapter)){
         links.replaceChildren(...links.dataset.algorithms.split(' ').map(id=>{
             const item=demoMap.get(id);
@@ -212,9 +220,13 @@ function showRoute(){
             if(a.dataset.route===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
         }
         $('#breadcrumb').textContent=ch?topicNames[ch]:active==='lab'?"آزمایشگاه الگوریتم‌ها":"نمای کلی";
-        const slot = ch ? $('.lab-slot',document.getElementById(active)) : active==='home'?$('#home-slot'):$('#lab-slot');
-        slot.append(simulator);simulator.hidden=false;
-        configure(ch||'',preferred||(active==='home'?'insertion':active==='lab'?'bfs':''),active!=='lab');
+        if (ch === 1) {
+            simulator.hidden = true;
+        } else {
+            const slot = ch ? $('.lab-slot',document.getElementById(active)) : active==='home'?$('#home-slot'):$('#lab-slot');
+            slot.append(simulator);simulator.hidden=false;
+            configure(ch||'',preferred||(active==='home'?'insertion':active==='lab'?'bfs':''),active!=='lab');
+        }
         if(active==='home'){
             selectDemo.replaceChildren(...['insertion','merge','binary','bfs','dijkstra','prim','kruskal'].map(id=>new Option(demoMap.get(id).title,id)));
             selectDemo.value='insertion';
@@ -224,4 +236,5 @@ function showRoute(){
     if(page==='chapters')requestAnimationFrame(()=>$('#chapters').scrollIntoView());
 }
 window.addEventListener('hashchange',showRoute);
+initAnalysisChapter();
 showRoute();
