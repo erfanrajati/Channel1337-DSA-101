@@ -1,5 +1,6 @@
 import {esc} from '../core/utils.js';
 import {analysisMath} from './math-markup.js';
+import {enableFullscreen} from './fullscreen.js';
 import {renderers} from '../visuals/renderers.js';
 import {timeAlgorithms, memoryAlgorithms, exampleAlgorithms, makeValues, searchTarget, traceTime, traceMemory, traceLoop, makeGraph, traceBfs} from './engine.js';
 
@@ -11,7 +12,9 @@ class AnalysisPlayer {
         this.host = host;
         this.cursor = 0;
         this.timer = null;
+        host.classList.add('analysis-player');
         host.innerHTML = `
+            <div class="analysis-player-toolbar"><span class="analysis-player-title" data-player-title></span><button type="button" class="plain analysis-fullscreen-button" data-fullscreen aria-pressed="false">Fullscreen</button></div>
             <div class="analysis-metrics" data-metrics></div>
             <div class="analysis-execution">
                 <div class="analysis-stage">
@@ -30,6 +33,7 @@ class AnalysisPlayer {
                 <span class="analysis-step" data-step></span>
                 <label class="analysis-timeline">Timeline <input type="range" min="0" value="0" data-timeline aria-label="${esc(label)} timeline"></label>
             </div>`;
+        this.closeFullscreen = enableFullscreen(host, find(host, 'fullscreen'));
         find(host, 'reset').addEventListener('click', () => this.move(0));
         find(host, 'prev').addEventListener('click', () => this.move(this.cursor - 1));
         find(host, 'next').addEventListener('click', () => this.move(this.cursor + 1));
@@ -39,6 +43,7 @@ class AnalysisPlayer {
     }
     load(trace, model, memory = false) {
         this.pause(); this.frames = trace.frames; this.cursor = 0; this.memory = memory;
+        find(this.host, 'player-title').textContent = model.title;
         find(this.host, 'code').innerHTML = model.code.map((line, i) => `<span data-code-line="${i}"><b aria-hidden="true">${i + 1}</b><code>${esc(line)}</code></span>`).join('');
         this.draw();
     }
@@ -186,7 +191,15 @@ export function initAnalysisChapter() {
     for (const button of chapter.querySelectorAll('[data-focus-demo]')) button.addEventListener('click', () => focus(button.dataset.focusDemo, button.dataset.position));
     for (const button of chapter.querySelectorAll('[data-analysis-section]')) button.addEventListener('click', () => document.getElementById(button.dataset.analysisSection).scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}));
     const pause = () => players.forEach(player => player.pause());
-    window.addEventListener('hashchange', pause);
+    window.addEventListener('hashchange', () => {
+        pause();
+        for (const player of players) player.closeFullscreen();
+    });
     document.addEventListener('visibilitychange', () => {if (document.hidden) pause();});
-    document.addEventListener('keydown', event => {if (event.key === 'Escape') pause();});
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            pause();
+            for (const player of players) player.closeFullscreen();
+        }
+    });
 }
